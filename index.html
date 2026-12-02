@@ -44,7 +44,7 @@
         p { font-size: 1.1rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
         .seccion-superior, .seccion-inferior { max-width: 800px; text-align: center; margin-bottom: 20px; z-index: 1; }
         .contenedor-juego { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 25px; width: 100%; max-width: 1200px; margin-bottom: 20px; z-index: 1; }
-        iframe { width: 700px; height: 450px; border: 4px solid #ffffff; border-radius: 20px; box-shadow: 0 0 20px #fff, 0 0 40px #ff007f; background-color: #fff; transition: box-shadow 0.5s ease; }
+        iframe { width: 700px; height: 650px; border: 4px solid #ffffff; border-radius: 20px; box-shadow: 0 0 20px #fff, 0 0 40px #ff007f; background-color: #fff; transition: box-shadow 0.5s ease; }
         .bloque-lateral { display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .imagen-lateral { width: 200px; height: 250px; border-radius: 16px; border: 4px solid white; box-shadow: 0 0 15px rgba(255,255,255,0.6); object-fit: cover; }
         .controles-foto { display: flex; gap: 15px; }
@@ -64,8 +64,6 @@
 </head>
 <body>
     <div class="diamantina"></div>
-    <audio id="musicaFondo" src="musica.mp3" loop></audio>
-    <button class="boton-musica" onclick="controlarMusica()">🎵 Música: APAGADA</button>
     <div class="panel-colores">
         <span>Fondo:</span>
         <button class="btn-color btn-rosa" onclick="cambiarFondo('#ff084a', '#ff007f')"></button>
@@ -75,7 +73,8 @@
     </div>
     <div class="seccion-superior">
         <h1>Mi pequeño amigo</h1>
-        <p> "Mi pequeño amigo" es una página web creada a partir del código HTML, su propósito es interactuar con el escenario que se muestra en pantalla...</p>
+        <p> "Mi pequeño amigo" es una página web creada a partir del código HTML, su propósito es interactuar con el escenario que se muestra en pantalla.
+Este proyecto se creó en base a la conscientización sobre la adopción y la castración de gatos...</p>
     </div>
     <div class="contenedor-juego">
         <!-- ÁLBUM IZQUIERDO -->
@@ -86,7 +85,7 @@
                 <button class="btn-flecha" onclick="cambiarFoto('izq', 1)">▶</button>
             </div>
         </div>
-        <iframe src="https://editor.p5js.org/Melina.12/full/k7pUsfqyN"></iframe>
+        <iframe src="https://editor.p5js.org/Melina.12/full/rV4LVORqo"></iframe>
         <!-- ÁLBUM DERECHO -->
         <div class="bloque-lateral">
             <img id="fotoDerecha" class="imagen-lateral" src="./imagenes/gato2.jpg" onerror="this.src=fotosDerechas[indexDer];">
@@ -106,15 +105,14 @@
         var fotosIzquierdas = [
             "./imagenes/gato.jpg", 
             "./imagenes/gato4.jpg",
-            "./imagenes/gato3.jpg", // <--- Tu tercera foto local
+            "./imagenes/gato3.jpg",// <--- Tu tercera foto local
             "https://picsum.photos" // Respaldo de internet
         ];
 
         var fotosDerechas = [
             "./imagenes/gato2.jpg", 
             "./imagenes/gato5.jpg",
-            "./imagenes/gato4.jpg",
-            "./imagenes/gato3.jpg", // <--- Tu cuarta foto local
+            "./imagenes/gato4.jpg", // <--- Tu cuarta foto local
             "https://picsum.photos" // Respaldo de internet
         ];
 
@@ -130,17 +128,6 @@
             }
         }
 
-        function controlarMusica() {
-            var reproductor = document.getElementById('musicaFondo');
-            var boton = document.querySelector('.boton-musica');
-            if (reproductor.paused) {
-                reproductor.play();
-                boton.innerHTML = "🎵 Música: ENCENDIDA";
-            } else {
-                reproductor.pause();
-                boton.innerHTML = "🎵 Música: APAGADA";
-            }
-        }
 
         function cambiarFondo(colorFondo, colorNeon) {
             document.body.style.backgroundColor = colorFondo;
@@ -153,3 +140,4 @@
     </script>
 </body>
 </html>
+
